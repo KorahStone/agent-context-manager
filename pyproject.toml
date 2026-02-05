@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-context-manager"
+version = "0.1.0"
+description = "Lightweight context window management for AI agents"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Korah Stone", email = "korahcomm@gmail.com"}
+]
+keywords = [
+    "ai",
+    "agent",
+    "llm",
+    "context",
+    "memory",
+    "token",
+    "compression",
+    "chatbot",
+    "openai",
+    "anthropic"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.8"
+dependencies = []
+
+[project.optional-dependencies]
+tiktoken = ["tiktoken>=0.5.0"]
+anthropic = ["anthropic>=0.18.0"]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/KorahStone/agent-context-manager"
+Repository = "https://github.com/KorahStone/agent-context-manager"
+Issues = "https://github.com/KorahStone/agent-context-manager/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent_context_manager*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
